@@ -31,6 +31,10 @@
       "instruction": "Progress through the main storyline",
       "handoff_release_keys": ["W", "A", "S", "D"],
       "process_name": "Spider-Man2.exe"
+    },
+    "wow_forever_cn": {
+      "instruction": "跟着指引箭头和左上角的练级指引面板做任务，完成当前目标，逐步升级",
+      "handoff_release_keys": ["W", "A", "S", "D"]
     }
   }
 }
