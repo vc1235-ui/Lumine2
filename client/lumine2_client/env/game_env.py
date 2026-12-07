@@ -223,8 +223,11 @@ class GeneralGameEnv(gym.Env):
 
     def _init_capture(self):
         from windows_capture import WindowsCapture, Frame, InternalCaptureControl
+        # Windows 10's Graphics Capture API cannot toggle the capture border: passing draw_border at all
+        # (even False) fails when the capture starts, so there the system default border is kept.
+        draw_border = False if sys.getwindowsversion().build >= 22000 else None
         try:
-            capture = WindowsCapture(cursor_capture=True, draw_border=False, monitor_index=self.monitor_index)
+            capture = WindowsCapture(cursor_capture=True, draw_border=draw_border, monitor_index=self.monitor_index)
         except Exception:
             capture = WindowsCapture(cursor_capture=True, monitor_index=self.monitor_index)
 
